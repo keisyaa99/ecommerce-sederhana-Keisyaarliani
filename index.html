@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kearly Pâtisserie — Artisan Bakery & Pastry</title>
+    <link rel="preconnect" href="Gemini_Generated_Image_hvpfefhvpfefhvpf.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #3e2723;
+            background-color: #fffbf5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== DECORATIVE ===== */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 251, 245, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(139, 94, 60, 0.08);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #5d3a1a;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(145deg, #8B5E3C 0%, #c9956b 100%);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 2px 8px rgba(139, 94, 60, 0.25);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        nav ul li a {
+            padding: 8px 20px;
+            border-radius: 9999px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #7c5b3a;
+            transition: all 0.25s ease;
+        }
+
+        nav ul li a:hover {
+            color: #5d3a1a;
+            background-color: rgba(139, 94, 60, 0.06);
+        }
+
+        nav ul li a.active {
+            color: #5d3a1a;
+            background-color: rgba(139, 94, 60, 0.1);
+            font-weight: 600;
+        }
+
+        .nav-cart {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, #8B5E3C, #c9956b);
+            color: #fff;
+            font-size: 0.62rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .menu-toggle:hover {
+            background-color: rgba(139, 94, 60, 0.08);
+        }
+
+        .menu-toggle svg {
+            width: 24px;
+            height: 24px;
+            color: #5d3a1a;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(170deg, #fffbf5 0%, #f5e6d3 35%, #eddcc8 60%, #fffbf5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(139, 94, 60, 0.12);
+            border-radius: 9999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #8B5E3C;
+            margin-bottom: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-tag .dot {
+            width: 6px;
+            height: 6px;
+            background: #c9956b;
+            border-radius: 9999px;
+            animation: pulse-bake 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bake {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.6); }
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            color: #2c1810;
+        }
+
+        .hero-text h1 em {
+            font-style: italic;
+            color: #8B5E3C;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: #7c5b3a;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 460px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 34px;
+            background: linear-gradient(145deg, #5d3a1a 0%, #8B5E3C 100%);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 28px rgba(93, 58, 26, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(93, 58, 26, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 34px;
+            background: rgba(255, 255, 255, 0.55);
+            color: #5d3a1a;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1.5px solid rgba(139, 94, 60, 0.2);
+            border-radius: 9999px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #8B5E3C;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 28px 64px -12px rgba(93, 58, 26, 0.2);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+
+        .hero-float {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(139, 94, 60, 0.08);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(93, 58, 26, 0.08);
+            animation: float-up 4.5s ease-in-out infinite;
+        }
+
+        .hero-float.f1 { bottom: -14px; left: -20px; }
+        .hero-float.f2 { top: -10px; right: -14px; animation-delay: -2.2s; }
+
+        @keyframes float-up {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-ic {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .float-ic.warm { background: rgba(201, 149, 107, 0.18); }
+        .float-ic.gold { background: rgba(139, 94, 60, 0.12); }
+
+        .float-txt strong {
+            display: block;
+            font-size: 0.82rem;
+            color: #2c1810;
+        }
+
+        .float-txt span {
+            font-size: 0.72rem;
+            color: #7c5b3a;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 24px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: #7c5b3a;
+            font-weight: 500;
+        }
+
+        .feat-ic {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: rgba(139, 94, 60, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(139, 94, 60, 0.07);
+            border: 1px solid rgba(139, 94, 60, 0.1);
+            color: #8B5E3C;
+            font-size: 0.73rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            margin-bottom: 18px;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #2c1810;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            font-size: 1rem;
+            color: #7c5b3a;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* ===== PRODUK ===== */
+        #produk-unggulan {
+            padding: 88px 0;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: #fffbf5;
+            border-radius: 22px;
+            border: 1px solid rgba(139, 94, 60, 0.06);
+            overflow: hidden;
+            transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px -10px rgba(93, 58, 26, 0.15);
+        }
+
+        .product-card:hover::after {
+            border-color: rgba(201, 149, 107, 0.35);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #f5e6d3, #eddcc8);
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(145deg, #8B5E3C, #c9956b);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            z-index: 3;
+        }
+
+        .product-badge.hot {
+            background: linear-gradient(145deg, #c0392b, #e74c3c);
+        }
+
+        .product-wish {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(8px);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            z-index: 3;
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        .product-card:hover .product-wish {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-wish:hover {
+            background: #fff;
+            transform: scale(1.15) !important;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-cat {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #c9956b;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #2c1810;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+
+        .stars {
+            color: #d4a056;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .rating-count {
+            font-size: 0.74rem;
+            color: #a68b76;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .price-now {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #8B5E3C;
+        }
+
+        .price-old {
+            font-size: 0.82rem;
+            color: #c4b5a5;
+            text-decoration: line-through;
+        }
+
+        .btn-cart {
+            width: 100%;
+            padding: 12px;
+            background: #2c1810;
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cart:hover {
+            background: linear-gradient(145deg, #5d3a1a, #8B5E3C);
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(93, 58, 26, 0.3);
+        }
+
+        /* ===== KATEGORI ===== */
+        #kategori {
+            padding: 88px 0;
+            background: linear-gradient(180deg, #fffbf5 0%, #f5e6d3 100%);
+            position: relative;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44, 24, 16, 0.78) 0%, rgba(44, 24, 16, 0.15) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            transition: all 0.35s ease;
+        }
+
+        .category-card:hover .category-overlay {
+            background: linear-gradient(to top, rgba(44, 24, 16, 0.88) 0%, rgba(44, 24, 16, 0.3) 60%, transparent 100%);
+        }
+
+        .category-overlay h3 {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-overlay span {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.78rem;
+        }
+
+        /* ===== PROMO ===== */
+        #promo {
+            padding: 88px 0;
+            background-color: #ffffff;
+        }
+
+        .promo-banner {
+            background: linear-gradient(145deg, #3e2723 0%, #5d3a1a 40%, #8B5E3C 75%, #c9956b 100%);
+            border-radius: 32px;
+            padding: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 340px;
+            height: 340px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 9999px;
+        }
+
+        .promo-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 15%;
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 9999px;
+        }
+
+        .promo-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .promo-text p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+            max-width: 420px;
+            line-height: 1.75;
+        }
+
+        .btn-promo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 36px;
+            background-color: #ffffff;
+            color: #5d3a1a;
+            font-size: 0.92rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-promo:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+        }
+
+        .promo-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-image img {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 28px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .promo-image:hover img {
+            transform: rotate(2deg) scale(1.04);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1a0f08;
+            color: #ffffff;
+            padding: 72px 0 0;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(201, 149, 107, 0.3), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .footer-brand .logo-icon {
+            background: linear-gradient(145deg, #8B5E3C, #c9956b);
+        }
+
+        .footer-brand p {
+            color: #8d7260;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            max-width: 300px;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(139, 94, 60, 0.08);
+            border: 1px solid rgba(139, 94, 60, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8d7260;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+
+        .footer-social a:hover {
+            background: #8B5E3C;
+            color: #ffffff;
+            border-color: #8B5E3C;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #c9956b;
+            margin-bottom: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.88rem;
+            color: #8d7260;
+            transition: all 0.2s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: #c9956b;
+            padding-left: 4px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #8d7260;
+            line-height: 1.5;
+        }
+
+        .footer-contact li .ic {
+            flex-shrink: 0;
+            width: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom {
+            padding: 28px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: #5a4638;
+        }
+
+        .footer-bottom a {
+            color: #c9956b;
+            transition: color 0.2s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: #e8c9a8;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #2c1810;
+            color: #fff8f0;
+            padding: 16px 24px;
+            border-radius: 16px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 16px 40px rgba(44, 24, 16, 0.5);
+            border: 1px solid rgba(201, 149, 107, 0.2);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(145deg, #8B5E3C, #c9956b);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        /* ===== REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-text h1 { font-size: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .promo-banner { padding: 48px; }
+            .promo-image img { width: 200px; height: 200px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 251, 245, 0.98);
+                backdrop-filter: blur(16px);
+                border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+                padding: 16px 24px;
+            }
+            nav.open { display: block; }
+            nav ul { flex-direction: column; gap: 4px; }
+            nav ul li a {
+                display: block;
+                width: 100%;
+                padding: 12px 16px;
+                border-radius: 14px;
+            }
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { margin: 0 auto 36px; }
+            .hero-buttons { justify-content: center; }
+            .hero-features { justify-content: center; }
+            .hero-image { order: -1; max-width: 480px; margin: 0 auto; }
+            .hero-float { display: none; }
+            .section-header h2 { font-size: 1.9rem; }
+            .promo-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 28px;
+            }
+            .promo-text p { margin: 0 auto 32px; }
+            .promo-image img { width: 180px; height: 180px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+            .category-grid { grid-template-columns: 1fr 1fr; }
+            .promo-text h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Grain texture overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="container header-inner">
+            <a href="#home" class="logo" id="logo">
+                <div class="logo-icon">🥐</div>
+                Kearly
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu navigasi">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                </svg>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#produk-unggulan">Produk</a></li>
+                    <li><a href="#kategori">Kategori</a></li>
+                    <li>
+                        <a href="#keranjang" class="nav-cart">
+                            Keranjang
+                            <span class="cart-badge" id="cartBadge">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+
+        <!-- ===== HERO ===== -->
+        <section id="home">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <div class="hero-tag">
+                        <span class="dot"></span>
+                        Fresh From The Oven
+                    </div>
+                    <h1>Selamat Datang di <em>Toko Kearly Pâtisserie</em></h1>
+                    <p>Nikmati kelezatan donat, croissant, cake, dan cookies artisan yang dibuat dengan bahan pilihan dan cinta setiap harinya. Baked fresh, delivered warm.</p>
+                    <div class="hero-buttons">
+                        <a href="#produk-unggulan">
+                            <button class="btn-primary" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+                                Pesan Sekarang
+                            </button>
+                        </a>
+                        <a href="#kategori">
+                            <button class="btn-secondary" type="button">
+                                Lihat Menu
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                            </button>
+                        </a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="feat">
+                            <div class="feat-ic">🔥</div>
+                            Fresh Daily
+                        </div>
+                        <div class="feat">
+                            <div class="feat-ic">🌾</div>
+                            Premium Ingredients
+                        </div>
+                        <div class="feat">
+                            <div class="feat-ic">🚚</div>
+                            Same Day Delivery
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="Gemini_Generated_Image_hvpfefhvpfefhvpf.png" alt="Toko Kearly Pâtisserie dengan berbagai donat croissant cake dan cookies segar dari oven">
+                    <div class="hero-float f1">
+                        <div class="float-ic warm">🍩</div>
+                        <div class="float-txt">
+                            <strong>Fresh Baked</strong>
+                            <span>Setiap pagi jam 06.00</span>
+                        </div>
+                    </div>
+                    <div class="hero-float f2">
+                        <div class="float-ic gold">⭐</div>
+                        <div class="float-txt">
+                            <strong>Rating 4.9</strong>
+                            <span>15K+ review positif</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PRODUK UNGGULAN ===== -->
+        <section id="produk-unggulan">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-badge">🍩 Best Sellers</span>
+                    <h2>Produk Unggulan</h2>
+                    <p>Donat, croissant, cake, dan cookies favorit yang selalu jadi incaran pelanggan kami</p>
+                </div>
+
+                <div class="product-grid">
+                    <!-- Produk 1 — Donat -->
+                    <article class="product-card reveal">
+                        <div class="product-img-wrap">
+                            <img src="donat.jpeg" alt="Donat — donat lembut dengan berbagai pilihan topping glaze dan gula halus">
+                            <span class="product-badge">Best Seller</span>
+                            <button class="product-wish" aria-label="Tambahkan ke wishlist" onclick="toggleWish(this)">🤍</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-cat">Donat</div>
+                            <h3 class="product-name">Donat</h3>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-count">(624)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-now">Rp 85.000</span>
+                            </div>
+                            <button class="btn-cart" type="button" onclick="addToCart('Donat')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Produk 2 — Croissant -->
+                    <article class="product-card reveal">
+                        <div class="product-img-wrap">
+                            <img src="croissant.jpeg" alt="Croissant — croissant mentega Prancis dengan lapisan renyah berlapis dan bertekstur lembut">
+                            <span class="product-badge hot">🔥 Hot</span>
+                            <button class="product-wish" aria-label="Tambahkan ke wishlist" onclick="toggleWish(this)">🤍</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-cat">Croissant</div>
+                            <h3 class="product-name">Croissant</h3>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-count">(891)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-now">Rp 42.000</span>
+                            </div>
+                            <button class="btn-cart" type="button" onclick="addToCart('Croissant')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Produk 3 — Cake -->
+                    <article class="product-card reveal">
+                        <div class="product-img-wrap">
+                            <img src="cake .jpeg" alt="Cake — kue lembut dengan berbagai varian rasa cokelat vanilla dan red velvet">
+                            <span class="product-badge">-25%</span>
+                            <button class="product-wish" aria-label="Tambahkan ke wishlist" onclick="toggleWish(this)">🤍</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-cat">Cake</div>
+                            <h3 class="product-name">Cake</h3>
+                            <div class="product-rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-count">(438)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-now">Rp 165.000</span>
+                                <span class="price-old">Rp 220.000</span>
+                            </div>
+                            <button class="btn-cart" type="button" onclick="addToCart('Cake')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Produk 4 — Cookies -->
+                    <article class="product-card reveal">
+                        <div class="product-img-wrap">
+                            <img src="cookies.jpeg" alt="Cookies — cookies cokelat chip premium yang renyah di luar lembut di dalam">
+                            <span class="product-badge hot">🔥 Hot</span>
+                            <button class="product-wish" aria-label="Tambahkan ke wishlist" onclick="toggleWish(this)">🤍</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-cat">Cookies</div>
+                            <h3 class="product-name">Cookies</h3>
+                            <div class="product-rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-count">(356)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="price-now">Rp 55.000</span>
+                            </div>
+                            <button class="btn-cart" type="button" onclick="addToCart('Cookies')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== KATEGORI ===== -->
+        <section id="kategori">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-badge">📂 Menu Kami</span>
+                    <h2>Kategori Produk</h2>
+                    <p>Jelajahi berbagai kategori baked goods pilihan</p>
+                </div>
+
+                <div class="category-grid">
+                    <a href="#produk-unggulan" class="category-card reveal">
+                        <img src="donat 2.jpeg" alt="Kategori Donat — berbagai varian donat glazed filled dan powdered">
+                        <div class="category-overlay">
+                            <h3>Donat</h3>
+                            <span>18 varian rasa</span>
+                        </div>
+                    </a>
+                    <a href="#produk-unggulan" class="category-card reveal">
+                        <img src="croissant 2.jpeg" alt="Kategori Croissant — aneka croissant klasik dan varian modern">
+                        <div class="category-overlay">
+                            <h3>Croissant</h3>
+                            <span>12 varian rasa</span>
+                        </div>
+                    </a>
+                    <a href="#produk-unggulan" class="category-card reveal">
+                        <img src="cake 2.jpeg" alt="Kategori Cake — kue ulang tahun dan kue spesial berbagai ukuran">
+                        <div class="category-overlay">
+                            <h3>Cake</h3>
+                            <span>24 varian kue</span>
+                        </div>
+                    </a>
+                    <a href="#produk-unggulan" class="category-card reveal">
+                        <img src="cookies 2.jpeg" alt="Kategori Cookies — cookies dan baked snacks dalam berbagai rasa">
+                        <div class="category-overlay">
+                            <h3>Cookies</h3>
+                            <span>15 varian rasa</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROMO ===== -->
+        <section id="promo">
+            <div class="container">
+                <div class="promo-banner reveal">
+                    <div class="promo-text">
+                        <h2>🎂 Promo Spesial Akhir Bulan!</h2>
+                        <p>Beli 3 gratis 1 untuk semua varian donat, croissant, cake, dan cookies. Berlaku untuk pemesanan online dan langsung di toko. Promo terbatas!</p>
+                        <button class="btn-promo" type="button" onclick="addToCart('Paket Promo Buy 3 Free 1')">
+                            Ambil Promo Sekarang
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                    </div>
+                    <div class="promo-image">
+                        <img src="download (16).jpg" alt="Paket promo Kearly Pâtisserie beli tiga gratis satu untuk semua varian donat croissant cake dan cookies">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="keranjang">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <div class="logo-icon">🥐</div>
+                        Kearly
+                    </a>
+                    <p>Kearly Pâtisserie adalah toko artisan yang menghadirkan donat, croissant, cake, dan cookies berkualitas premium. Dibuat fresh setiap hari dengan bahan-bahan terbaik dan resep autentik.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="TikTok">TT</a>
+                        <a href="#" aria-label="WhatsApp">WA</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#produk-unggulan">Produk</a></li>
+                        <li><a href="#kategori">Kategori</a></li>
+                        <li><a href="#promo">Promo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#">Cara Pemesanan</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Custom Order</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontak Kami</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="ic">📍</span>
+                            <span>Jl. Gandaria Tengah No. 12, Jakarta Selatan, 12420</span>
+                        </li>
+                        <li>
+                            <span class="ic">📧</span>
+                            <span>hello@kearly.co.id</span>
+                        </li>
+                        <li>
+                            <span class="ic">📱</span>
+                            <span>+62 813-8765-4321</span>
+                        </li>
+                        <li>
+                            <span class="ic">🕐</span>
+                            <span>Setiap hari, 06.00 - 21.00 WIB</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kearly Pâtisserie. All rights reserved.</p>
+                <p>Dibuat oleh <a href="#">Nama Anda</a> — Tugas E-Commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <span id="toastMessage">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // === Mobile Menu ===
+        var menuToggle = document.getElementById('menuToggle');
+        var mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('open');
+        });
+
+        document.querySelectorAll('#mainNav a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('open');
+            });
+        });
+
+        // === Active Nav on Scroll ===
+        var sections = document.querySelectorAll('section[id]');
+        var navLinks = document.querySelectorAll('#mainNav a:not(.nav-cart)');
+
+        window.addEventListener('scroll', function() {
+            var current = '';
+            sections.forEach(function(section) {
+                var sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(function(link) {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // === Add to Cart ===
+        var cartCount = 0;
+        var cartBadge = document.getElementById('cartBadge');
+        var toast = document.getElementById('toast');
+        var toastMessage = document.getElementById('toastMessage');
+        var toastTimeout;
+
+        function addToCart(productName) {
+            cartCount++;
+            cartBadge.textContent = cartCount;
+
+            cartBadge.style.transform = 'scale(1.6)';
+            setTimeout(function() {
+                cartBadge.style.transform = 'scale(1)';
+            }, 300);
+
+            toastMessage.textContent = '"' + productName + '" ditambahkan ke keranjang!';
+            toast.classList.add('show');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function() {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        // === Wishlist Toggle ===
+        function toggleWish(btn) {
+            if (btn.textContent === '🤍') {
+                btn.textContent = '❤️';
+                btn.style.fontSize = '0.9rem';
+            } else {
+                btn.textContent = '🤍';
+                btn.style.fontSize = '0.95rem';
+            }
+        }
+
+        // === Scroll Reveal ===
+        var revealElements = document.querySelectorAll('.reveal');
+
+        function checkReveal() {
+            var windowHeight = window.innerHeight;
+            revealElements.forEach(function(el) {
+                var rect = el.getBoundingClientRect();
+                if (rect.top < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        checkReveal();
+        window.addEventListener('scroll', checkReveal);
+
+        // === Smooth Scroll ===
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
